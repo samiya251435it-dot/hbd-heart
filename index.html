@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday BABA ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #060208;
+    color: white;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #ff4d88;
+    font-size: clamp(25px, 6vw, 45px);
+    margin-bottom: 25px;
+    animation: glow 2s infinite alternate;
+}
+
+.heart {
+    font-size: 130px;
+    animation: heartbeat 1s infinite;
+    filter: drop-shadow(0 0 25px #ff1744);
+}
+
+.message {
+    font-size: 20px;
+    color: #ffd1dc;
+    margin-top: 25px;
+    min-height: 60px;
+    padding: 0 15px;
+    animation: fade 1s ease;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4081;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff1744;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4081; }
+    to { text-shadow: 0 0 30px #ff1744; }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff4081;
+    animation: float 8s linear infinite;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Birthday, BABA! ❤️</h1>
+
+    <div class="heart">❤️</div>
+
+    <div class="message" id="message">
+        You are loved in every language! ❤️
+    </div>
+
+    <button onclick="nextMessage()">
+        Click for a Surprise ❤️
+    </button>
+</div>
+
+<script>
+
+const phrases = [
+    "Happy Birthday, BABA! ❤️",
+    "Joyeux anniversaire, BABA!",
+    "¡Feliz cumpleaños, BABA!",
+    "Buon compleanno, BABA!",
+    "Alles Gute zum Geburtstag, BABA!",
+    "Feliz aniversário, BABA!",
+    "С днём рождения, BABA!",
+    "عيد ميلاد سعيد يا BABA",
+    "Doğum günün kutlu olsun, BABA!",
+    "تولدت مبارک BABA",
+    "生日快乐，BABA！",
+    "お誕生日おめでとう、BABA！",
+    "Χρόνια πολλά, BABA!",
+    "생일 축하해요, BABA!",
+    "Gefeliciteerd met je verjaardag, BABA!",
+    "Grattis på födelsedagen, BABA!",
+    "Gratulerer med dagen, BABA!",
+    "Tillykke med fødselsdagen, BABA!",
+    "Wszystkiego najlepszego, BABA!",
+    "La mulți ani, BABA!",
+    "Maligayang kaarawan, BABA!"
+];
+
+let current = 0;
+
+function nextMessage() {
+    const message = document.getElementById("message");
+
+    current = (current + 1) % phrases.length;
+
+    message.style.animation = "none";
+    void message.offsetWidth;
+
+    message.textContent = phrases[current];
+    message.style.animation = "fade 1s ease";
+}
+
+// Automatically change birthday wishes
+setInterval(nextMessage, 3000);
+
+// Create floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.textContent = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
